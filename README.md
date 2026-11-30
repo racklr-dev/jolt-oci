@@ -11,7 +11,7 @@ inside a libkrun microVM.
 
 ## Requirements
 
-- [jolt](https://github.com/jolt-lang/jolt) 0.8.28+ to run the tests
+- [jolt](https://github.com/jolt-lang/jolt) 0.8.32+ to run the tests
 - [jolt-lang/http-client](https://github.com/jolt-lang/http-client) — a pinned
   git dependency, resolved automatically by `deps.edn`
 - Network access to a registry for real pulls
