@@ -131,6 +131,12 @@
   `library/alpine:3.21`, `docker.io/library/alpine:latest`, `ghcr.io/o/r:v1`.
   Returns {:registry-api :repo :tag} where :tag may be a digest."
   [image]
+  ;; A nil/empty ref would otherwise parse to repo "library/" and hit the
+  ;; registry as /v2/library//manifests/latest, failing as an opaque 401
+  ;; "registry GET failed". Reject it at the seam with the actual cause.
+  (when (str/blank? image)
+    (throw (ex-info "empty image reference"
+                    {:image image :hint "pass an OCI ref, e.g. alpine:3.20"})))
   (let [image (if (str/starts-with? image "docker.io/") (subs image (count "docker.io/")) image)
         [image digest] (if-let [i (str/index-of image "@")]
                          [(subs image 0 i) (subs image (inc i))]

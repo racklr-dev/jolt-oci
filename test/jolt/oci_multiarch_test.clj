@@ -16,6 +16,17 @@
   (assert (= d (:tag r)) "digest ref must become :tag")
   (assert (= "library/alpine" (:repo r))))
 
+;; Regression: a nil/blank ref used to parse to repo "library/", hitting the
+;; registry as /v2/library//manifests/latest and failing as an opaque 401
+;; "registry GET failed" that killed the caller mid-turn.
+(doseq [bad [nil "" "   "]]
+  (try
+    (oci/parse-ref bad)
+    (assert false (str "parse-ref must reject a blank ref, got input " (pr-str bad)))
+    (catch clojure.lang.ExceptionInfo e
+      (assert (= "empty image reference" (ex-message e))
+              (str "wrong ex-message: " (ex-message e))))))
+
 ;; default platform resolves to the host arch
 (let [img (oci/pull-image "alpine:3.20")]
   (assert (= (oci/host-arch) (get-in img [:config "architecture"]))
