@@ -1,5 +1,5 @@
 {
- :jolt/min-version "0.8.32"
+ :jolt/min-version "0.8.34"
  :paths ["src"]
  :deps {jolt-lang/http-client
         {:git/url "https://github.com/jolt-lang/http-client"
